@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Áncora Seguros - Antigravity Prompt Machine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #050508;
+            color: #e2e8f0;
+        }
+        .tech-font {
+            font-family: 'Orbitron', sans-serif;
+        }
+        .antigravity-glow {
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.15);
+            border: 1px solid rgba(0, 242, 254, 0.2);
+        }
+        .neon-text-cyan {
+            color: #00f2fe;
+            text-shadow: 0 0 8px rgba(0, 242, 254, 0.5);
+        }
+        .neon-text-green {
+            color: #4ade80;
+            text-shadow: 0 0 8px rgba(74, 222, 128, 0.5);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0b14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e1e2f;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f2fe;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 min-h-screen bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#0d1527] via-[#050508] to-[#020204]">
+
+    <!-- Header Principal -->
+    <header class="max-w-7xl mx-auto mb-8 flex flex-col md:flex-row justify-between items-center border-b border-gray-800 pb-6 gap-4">
+        <div>
+            <div class="flex items-center gap-3">
+                <span class="text-2xl md:text-3xl tech-font font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-green-400">ÁNCORA SEGUROS</span>
+                <span class="px-2 py-0.5 text-xs font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 rounded-full tech-font">ANTIGRAVITY CORE v2.0</span>
+            </div>
+            <p class="text-xs md:text-sm text-gray-400 mt-1 italic">"La seguridad de estar bien" — Portafolio Espejo para la Banca Digital en Colombia</p>
+        </div>
+        <div class="text-right">
+            <span class="text-xs text-gray-500 block">SLA Global de Operación</span>
+            <span class="text-sm font-bold text-green-400 tech-font">⚡ MÁXIMO 3 DÍAS HÁBILES</span>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- COLUMNA IZQUIERDA: CONTROLADOR DE VARIABLES (MÁQUINA DE PROMPTS) -->
+        <section class="lg:col-span-4 bg-[#0b0c14]/90 rounded-2xl p-6 border border-gray-800/80 sticky top-6 h-fit bg-opacity-40 backdrop-blur-md">
+            <h2 class="text-lg font-bold tech-font text-white mb-4 flex items-center gap-2">
+                <span class="inline-block w-2.5 h-2.5 bg-cyan-400 rounded-full animate-pulse"></span>
+                Máquina de Prompts B2B
+            </h2>
+            <p class="text-xs text-gray-400 mb-6">Modifica drásticamente el perfil del cliente financiero para observar cómo muta en cascada el output de negocio.</p>
+            
+            <!-- Selectores de Escenarios Predefinidos -->
+            <div class="mb-6">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Escenario de Estrés Rápido</label>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="cargarEscenario('masivo')" id="btn-masivo" class="py-2 px-3 rounded-lg text-xs font-medium border bg-cyan-900/20 border-cyan-500/40 text-cyan-300 transition-all">
+                        🏦 Banco Masivo Premium
+                    </button>
+                    <button onclick="cargarEscenario('nicho')" id="btn-nicho" class="py-2 px-3 rounded-lg text-xs font-medium border bg-transparent border-gray-800 text-gray-400 hover:border-gray-700 transition-all">
+                        🚀 Neobanco de Nicho
+                    </button>
+                </div>
+            </div>
+
+            <hr class="border-gray-800/60 my-4">
+
+            <!-- Inputs Modificables de Variables -->
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">Nombre de la Entidad</label>
+                    <input type="text" id="var-nombre" oninput="procesarCascada()" class="w-full bg-[#121424] border border-gray-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-500 transition-all" value="Nu Colombia">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">Capital / Enfoque de Balance</label>
+                    <select id="var-capital" onchange="procesarCascada()" class="w-full bg-[#121424] border border-gray-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-500 transition-all">
+                        <option value="alto">Alto (Monetización Base & Fees de Distribución)</option>
+                        <option value="bajo">Crecimiento (Mitigación de Mora & Protección de Cartera)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">Número de Clientes (Base Activa)</label>
+                    <input type="text" id="var-clientes" oninput="procesarCascada()" class="w-full bg-[#121424] border border-gray-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-500 transition-all" value="4.5 Millones de Usuarios">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">Ciudades donde opera</label>
+                    <input type="text" id="var-ciudades" oninput="procesarCascada()" class="w-full bg-[#121424] border border-gray-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-500 transition-all" value="Bogotá, Medellín, Cali, Barranquilla y cobertura nacional digital">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">Producto Core / Foco de Necesidad</label>
+                    <select id="var-foco" onchange="procesarCascada()" class="w-full bg-[#121424] border border-gray-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-500 transition-all">
+                        <option value="Captación">Líneas de Captación (Cuentas de Ahorro de Alto Rendimiento, CDTs)</option>
+                        <option value="Colocación">Líneas de Colocación (Tarjetas de Crédito, Crédito de Consumo, Autos)</option>
+                        <option value="Pyme">Línea de Crédito PYME (Micro-créditos empresariales)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mt-6 p-3 bg-cyan-950/20 border border-cyan-500/20 rounded-xl text-[11px] text-cyan-400 leading-relaxed">
+                💡 <strong>Efecto Antigravity:</strong> Al cambiar estas variables, el algoritmo simula los outputs encadenados de un LLM estructurado para el portafolio de ÁNCORA SEGUROS.
+            </div>
+        </section>
+
+        <!-- COLUMNA DERECHA: OUTPUTS GENERADOS EN CASCADA -->
+        <section class="lg:col-span-8 space-y-8">
+            
+            <!-- PESTAÑAS DE NAVEGACIÓN -->
+            <div class="flex border-b border-gray-800 gap-2 overflow-x-auto pb-1">
+                <button onclick="switchTab('tab-portafolio')" id="btn-tab-portafolio" class="py-2 px-4 text-sm font-semibold tech-font border-b-2 border-cyan-400 text-cyan-400 whitespace-nowrap">
+                    💼 1. Portafolio & Clausulado
+                </button>
+                <button onclick="switchTab('tab-correos')" id="btn-tab-correos" class="py-2 px-4 text-sm font-semibold tech-font border-b-2 border-transparent text-gray-400 hover:text-gray-200 whitespace-nowrap">
+                    📧 2. Secuencia de Correos B2B
+                </button>
+                <button onclick="switchTab('tab-guion')" id="btn-tab-guion" class="py-2 px-4 text-sm font-semibold tech-font border-b-2 border-transparent text-gray-400 hover:text-gray-200 whitespace-nowrap">
+                    🎤 3. Guión Comercial Pro
+                </button>
+            </div>
+
+            <!-- CONTENIDO PESTAÑA 1: PORTAFOLIO Y CLAUSULADO -->
+            <div id="tab-portafolio" class="tab-content space-y-6">
+                <div class="bg-[#0b0c14] border border-gray-800 rounded-2xl p-6 antigravity-glow">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-bold text-white tech-font">Estrategia del Portafolio Espejo</h3>
+                        <span class="text-xs bg-cyan-500/10 text-cyan-400 border border-cyan-400/20 px-2 py-1 rounded tech-font uppercase" id="badge-enfoque-portafolio">Captación Premium</span>
+                    </div>
+                    <p class="text-sm text-gray-300 mb-6" id="txt-estrategia-intro">Cargando...</p>
+
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4 text-cyan-400">Resumen del Clausulado Sugerido (Normativa SFC & C.Co)</h4>
+                    <div class="space-y-4" id="contenedor-seguros">
+                        <!-- Inyección vía JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTENIDO PESTAÑA 2: SECUENCIA DE CORREOS -->
+            <div id="tab-correos" class="tab-content space-y-6 hidden">
+                <div class="bg-[#0b0c14] border border-gray-800 rounded-2xl p-6">
+                    <h3 class="text-xl font-bold text-white tech-font mb-2">Secuencia Automatizada de Nutrición</h3>
+                    <p class="text-xs text-gray-400 mb-6">Correos adaptados dinámicamente según la caracterización del volumen de clientes, capital y geografía de operación.</p>
+                    
+                    <div class="space-y-6">
+                        <!-- Correo 1 -->
+                        <div class="bg-[#121424] border border-gray-800 rounded-xl p-4">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400 tech-font px-2 py-0.5 bg-cyan-500/10 rounded">Correo 1: Caracterización y Dolor</span>
+                            <div class="mt-3 text-xs text-gray-400 border-b border-gray-800/60 pb-2">
+                                <strong>Asunto:</strong> <span class="text-gray-200" id="mail1-asunto">...</span>
+                            </div>
+                            <div class="mt-3 text-sm text-gray-300 leading-relaxed whitespace-pre-wrap" id="mail1-cuerpo">...</div>
+                        </div>
+
+                        <!-- Correo 2 -->
+                        <div class="bg-[#121424] border border-gray-800 rounded-xl p-4">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-green-400 tech-font px-2 py-0.5 bg-green-500/10 rounded">Correo 2: Envío de Portafolio Técnico</span>
+                            <div class="mt-3 text-xs text-gray-400 border-b border-gray-800/60 pb-2">
+                                <strong>Asunto:</strong> <span class="text-gray-200" id="mail2-asunto">...</span>
+                            </div>
+                            <div class="mt-3 text-sm text-gray-300 leading-relaxed whitespace-pre-wrap" id="mail2-cuerpo">...</div>
+                        </div>
+
+                        <!-- Correo 3 -->
+                        <div class="bg-[#121424] border border-gray-800 rounded-xl p-4">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-purple-400 tech-font px-2 py-0.5 bg-purple-500/10 rounded">Correo 3: Envío de Minuta Legal</span>
+                            <div class="mt-3 text-xs text-gray-400 border-b border-gray-800/60 pb-2">
+                                <strong>Asunto:</strong> <span class="text-gray-200" id="mail3-asunto">...</span>
+                            </div>
+                            <div class="mt-3 text-sm text-gray-300 leading-relaxed whitespace-pre-wrap" id="mail3-cuerpo">...</div>
+                        </div>
+
+                        <!-- Correo 4 -->
+                        <div class="bg-[#121424] border border-gray-800 rounded-xl p-4">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400 tech-font px-2 py-0.5 bg-amber-500/10 rounded">Correo 4: Solicitud de Firma de Contratos</span>
+                            <div class="mt-3 text-xs text-gray-400 border-b border-gray-800/60 pb-2">
+                                <strong>Asunto:</strong> <span class="text-gray-200" id="mail4-asunto">...</span>
+                            </div>
+                            <div class="mt-3 text-sm text-gray-300 leading-relaxed whitespace-pre-wrap" id="mail4-cuerpo">...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTENIDO PESTAÑA 3: GUIÓN COMERCIAL -->
+            <div id="tab-guion" class="tab-content space-y-6 hidden">
+                <div class="bg-[#0b0c14] border border-gray-800 rounded-2xl p-6 border-l-4 border-l-green-400">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold text-white tech-font">Pitch de Prospección Comercial</h3>
+                        <span class="text-xs bg-green-500/10 text-green-400 border border-green-500/20 px-2 py-1 rounded tech-font font-bold">🎯 ENFOQUE DE CONVERSIÓN RÁPIDA</span>
+                    </div>
+                    <p class="text-xs text-gray-400 mb-6">Guión estructurado para reuniones de 15 minutos con C-Level (CEOs, VP de Producto) adaptado al dolor y tamaño del banco.</p>
+
+                    <div class="space-y-6 text-sm text-gray-300 leading-relaxed">
+                        <div class="border-l-2 border-gray-700 pl-4">
+                            <span class="block text-xs font-bold uppercase text-gray-400 mb-1">Bloque 1: Quiebre de Status Quo y Dolor Territorial</span>
+                            <p id="guion-b1">...</p>
+                        </div>
+                        <div class="border-l-2 border-cyan-500 pl-4">
+                            <span class="block text-xs font-bold uppercase text-cyan-400 mb-1">Bloque 2: El Argumento Tecnológico (Áncora Core)</span>
+                            <p id="guion-b2">...</p>
+                        </div>
+                        <div class="border-l-2 border-purple-500 pl-4">
+                            <span class="block text-xs font-bold uppercase text-purple-400 mb-1">Bloque 3: El Caso de Negocio Financiero (P&L)</span>
+                            <p id="guion-b3">...</p>
+                        </div>
+                        <div class="border-l-2 border-green-500 pl-4">
+                            <span class="block text-xs font-bold uppercase text-green-400 mb-1">Bloque 4: Cierre Ágil de Bajo Riesgo (Sandbox)</span>
+                            <p id="guion-b4">...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="max-w-7xl mx-auto mt-12 border-t border-gray-900 pt-6 text-center text-xs text-gray-500">
+        Áncora Seguros S.A. © 2026. Todos los derechos reservados. Las automatizaciones de IA y estructuras de liquidación (Ruta Green) cumplen rigurosamente con el Artículo 1077 del Código de Comercio de la República de Colombia.
+    </footer>
+
+    <!-- LÓGICA DE LA MÁQUINA DE PROMPTS (JAVASCRIPT) -->
+    <script>
+        // Base de datos de contenido dinámico para simular el cambio drástico del LLM
+        const datosEscenarios = {
+            masivo: {
+                nombre: "Nu Colombia",
+                capital: "alto",
+                clientes: "4.5 Millones de Usuarios Activos",
+                ciudades: "Bogotá, Medellín, Cali, Barranquilla, Bucaramanga y entorno digital nacional",
+                foco: "Captación"
+            },
+            nicho: {
+                nombre: "Fintech Colectivo Rural",
+                capital: "bajo",
+                clientes: "85,000 Micro-comerciantes",
+                ciudades: "Zonas rurales y cabeceras municipales de Boyacá, Huila y Antioquia",
+                foco: "Pyme"
+            }
+        };
+
+        function cargarEscenario(tipo) {
+            const esc = datosEscenarios[tipo];
+            document.getElementById('var-nombre').value = esc.nombre;
+            document.getElementById('var-capital').value = esc.capital;
+            document.getElementById('var-clientes').value = esc.clientes;
+            document.getElementById('var-ciudades').value = esc.ciudades;
+            document.getElementById('var-foco').value = esc.foco;
+
+            // Actualizar estilos de los botones de escenario
+            if(tipo === 'masivo') {
+                document.getElementById('btn-masivo').className = "py-2 px-3 rounded-lg text-xs font-medium border bg-cyan-900/20 border-cyan-500/40 text-cyan-300 transition-all";
+                document.getElementById('btn-nicho').className = "py-2 px-3 rounded-lg text-xs font-medium border bg-transparent border-gray-800 text-gray-400 hover:border-gray-700 transition-all";
+            } else {
+                document.getElementById('btn-nicho').className = "py-2 px-3 rounded-lg text-xs font-medium border bg-green-900/20 border-green-500/40 text-green-300 transition-all";
+                document.getElementById('btn-masivo').className = "py-2 px-3 rounded-lg text-xs font-medium border bg-transparent border-gray-800 text-gray-400 hover:border-gray-700 transition-all";
+            }
+
+            procesarCascada();
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+
+            // Resetear clases de botones
+            const botones = ['btn-tab-portafolio', 'btn-tab-correos', 'btn-tab-guion'];
+            botones.forEach(bId => {
+                const btn = document.getElementById(bId);
+                if(bId.includes(tabId.split('-')[1])) {
+                    btn.className = "py-2 px-4 text-sm font-semibold tech-font border-b-2 border-cyan-400 text-cyan-400 whitespace-nowrap";
+                } else {
+                    btn.className = "py-2 px-4 text-sm font-semibold tech-font border-b-2 border-transparent text-gray-400 hover:text-gray-200 whitespace-nowrap";
+                }
+            });
+        }
+
+        function procesarCascada() {
+            // Leer variables en tiempo real de la interfaz
+            const nombre = document.getElementById('var-nombre').value || "El Banco";
+            const capital = document.getElementById('var-capital').value;
+            const clientes = document.getElementById('var-clientes').value || "un amplio volumen de usuarios";
+            const ciudades = document.getElementById('var-ciudades').value || "toda Colombia";
+            const foco = document.getElementById('var-foco').value;
+
+            // 1. MODIFICAR EL PORTAFOLIO Y CLAUSULADO SEGÚN EL FOCO SELECCIONADO
+            let segurosHTML = "";
+            let estrategiaIntro = "";
+            document.getElementById('badge-enfoque-portafolio').innerText = `Enfoque: ${foco}`;
+
+            if(foco === "Captación") {
+                estrategiaIntro = `Para ${nombre}, con una impresionante base masiva de ${clientes} concentrada en centros urbanos como ${ciudades}, la estrategia ideal se centra en el Cross-Selling masivo de alto margen. Buscamos incrementar el ingreso no operacional del banco mediante micro-seguros embebidos de alta recurrencia cobrados directo del rendimiento de captación.`;
+                
+                segurosHTML = `
+                    <div class="bg-[#121424] p-4 rounded-xl border border-gray-800">
+                        <div class="flex justify-between items-center mb-2"><span class="text-sm font-semibold text-white">1. Seguro de Vida Individual / Grupo Premium</span><span class="text-xs text-green-400">Ruta Green Activa</span></div>
+                        <p class="text-xs text-gray-400 mb-2"><strong>Clausulado:</strong> Ampara muerte por cualquier causa y Enfermedades Graves diagnosticadas por primera vez. Edad límite de ingreso: 70 años. Sin examen médico obligatorio para capitales acumulados inferiores a $150 Millones COP.</p>
+                        <p class="text-xs text-cyan-400"><strong>Beneficio de Negocio:</strong> Alta monetización vía Fee de distribución para el banco, debitado mensualmente de la cuenta de ahorros.</p>
+                    </div>
+                    <div class="bg-[#121424] p-4 rounded-xl border border-gray-800">
+                        <div class="flex justify-between items-center mb-2"><span class="text-sm font-semibold text-white">2. Salud Voluntaria & Accidentes Personales Shield</span><span class="text-xs text-green-400">SLA < 24 Horas</span></div>
+                        <p class="text-xs text-gray-400 mb-2"><strong>Clausulado:</strong> Cobertura de renta diaria por hospitalización ante accidente y asistencia de telemedicina/salud mental 24/7. Liquidación paramétrica mediante fotos de la historia clínica en el bot de IA.</p>
+                        <p class="text-xs text-cyan-400"><strong>Beneficio de Negocio:</strong> Incrementa brutalmente el Engagement del usuario Millennial/GenZ con la app, reduciendo la deserción bancaria.</p>
+                    </div>
+                `;
+            } else if (foco === "Colocación") {
+                estrategiaIntro = `Para ${nombre}, la prioridad crítica con sus ${clientes} es blindar las líneas de crédito vigentes. La estrategia se enfoca en que ÁNCORA SEGUROS actúe como el amortiguador financiero número uno ante el fallecimiento, incapacidad o desempleo de los deudores a nivel nacional.`;
+                
+                segurosHTML = `
+                    <div class="bg-[#121424] p-4 rounded-xl border border-gray-800">
+                        <div class="flex justify-between items-center mb-2"><span class="text-sm font-semibold text-white">1. Vida Deudores + Desempleo Involuntario</span><span class="text-xs text-cyan-400">Ruta Amber/Green Integrada</span></div>
+                        <p class="text-xs text-gray-400 mb-2"><strong>Clausulado:</strong> Cubre el saldo insoluto de la deuda por fallecimiento o Incapacidad Total y Permanente (>50%). El amparo de desempleo cubre hasta 6 cuotas mensuales del crédito ante despido sin justa causa. Periodo de carencia: 30 días.</p>
+                        <p class="text-xs text-green-400"><strong>Beneficio de Negocio:</strong> El banco es Beneficiario a Título Oneroso. Áncora paga el saldo de la deuda en menos de 24 horas tras la validación digital, impidiendo que el crédito pase a cartera castigada.</p>
+                    </div>
+                    <div class="bg-[#121424] p-4 rounded-xl border border-gray-800">
+                        <div class="flex justify-between items-center mb-2"><span class="text-sm font-semibold text-white">2. Vehículos Autónomo y Conectado digital</span><span class="text-xs text-cyan-400">Inspección por IA</span></div>
+                        <p class="text-xs text-gray-400 mb-2"><strong>Clausulado:</strong> Cobertura de Todo Riesgo por Daños Materiales, Hurto y Responsabilidad Civil Extracontractual. Se reemplaza la inspección física por auto-inspección fotográfica por API desde la app del banco al desembolsar el auto.</p>
+                        <p class="text-xs text-green-400"><strong>Beneficio de Negocio:</strong> Desembolso inmediato del crédito vehicular con la garantía mobiliaria amparada en tiempo real desde el día cero.</p>
+                    </div>
+                `;
+            } else {
+                estrategiaIntro = `Para ${nombre}, enfocado en el sector empresarial micro-pyme de zonas como ${ciudades}, el portafolio responde al amparo del tejido productivo. El objetivo es estabilizar el flujo de caja del negocio aliado para que nunca falle en sus obligaciones crediticias institucionales.`;
+                
+                segurosHTML = `
+                    <div class="bg-[#121424] p-4 rounded-xl border border-gray-800">
+                        <div class="flex justify-between items-center mb-2"><span class="text-sm font-semibold text-white">1. Integral PYME Todo Riesgo Digital</span><span class="text-xs text-purple-400">SLA Máximo 3 Días</span></div>
+                        <p class="text-xs text-gray-400 mb-2"><strong>Clausulado:</strong> Cobertura frente a incendio, rayo, explosión, daños por agua y sustracción (robo) de maquinarias, inventarios o tecnologías de trabajo. Ampara el Lucro Cesante por paralización del negocio hasta por 30 días.</p>
+                        <p class="text-xs text-cyan-400"><strong>Beneficio de Negocio:</strong> Salvaguarda la continuidad del comercio. Si la micro-pyme sufre un siniestro, Áncora la capitaliza en 3 días evitando el default del crédito comercial con el banco.</p>
+                    </div>
+                `;
+            }
+            document.getElementById('txt-estrategia-intro').innerHTML = estrategiaIntro;
+            document.getElementById('contenedor-seguros').innerHTML = segurosHTML;
+
+            // 2. MODIFICAR LA CADENA DE CORREOS EN CASCADA
+            let adjuntoNombre = foco === "Captación" ? "Portafolio de Micro-Seguros y Esquema de Fees de Distribución" : (foco === "Colocación" ? "Estrategia de Protección de Cartera de Consumo y Vehículos" : "Plan Integral de Protección de Activos PYME");
+            let argumentoEspecificoMail = foco === "Captación" ? "monetizar su base activa mediante micro-suscripciones recurrentes en su App con un solo clic" : "mitigar el riesgo de provisión de cartera vencida pagando las deudas de sus usuarios en menos de 24 horas automáticamente ante imprevistos";
+
+            document.getElementById('mail1-asunto').innerText = `¿Cómo afecta la fricción de los seguros tradicionales los indicadores de retención en ${nombre}?`;
+            document.getElementById('mail1-cuerpo').innerText = `Estimado Líder de Alianzas de ${nombre},\n\nHe estado siguiendo de cerca el crecimiento de su operation en ciudades clave como ${ciudades}. Lograr dar soporte financiero digital a más de ${clientes} es un hito extraordinario que requiere procesos de igual velocidad.\n\nEn el mercado colombiano actual, la reclamación de un seguro tradicional tarda un promedio de 30 días hábiles llenos de burocracia y documentos físicos. En el ecosistema financiero digital, esa espera rompe la experiencia de usuario.\n\nEn ÁNCORA SEGUROS hemos desarrollado el modelo "Antigravity": seguros embebidos por API que permiten calificar y liquidar siniestros en un máximo de 3 días a través de procesos automatizados de inteligencia artificial.\n\nQueremos presentarle una propuesta a la medida de ${nombre}. ¿Su foco prioritario este trimestre está en las líneas de Colocación (créditos/tarjetas) para evitar mora, o en sus líneas de Captación para generar ingresos adicionales (Fees)?\n\nSi me indica cuál es su prioridad, le enviaré el portafolio ajustado de inmediato.\n\nCordialmente,\nDirección Comercial B2B\nÁncora Seguros: La seguridad de estar bien.`;
+
+            document.getElementById('mail2-asunto').innerText = `Portafolio Espejo Áncora Seguros para ${nombre} - Foco ${foco}`;
+            document.getElementById('mail2-cuerpo').innerText = `Estimado equipo de ${nombre},\n\nAgradezco su interés. Conforme a lo conversado, adjunto nuestro documento técnico: "${adjuntoNombre}".\n\nCon esta propuesta, su entidad podrá ${argumentoEspecificoMail}, operando bajo nuestro motor "Áncora Core" con sus rutas de liquidación en minutos (Ruta Green).\n\nNos encantaría agendar un espacio virtual de solo 15 minutos la próxima semana para mostrarle un entorno de simulación UX en tiempo real.\n\n¿Tendrían disponibilidad el próximo martes a las 10:00 AM?\n\nAtentamente,\nDirección Comercial B2B\nÁncora Seguros.`;
+
+            document.getElementById('mail3-asunto').innerText = `Minuta de Contrato de Distribución de Seguros Embebidos - Áncora & ${nombre}`;
+            document.getElementById('mail3-cuerpo').innerText = `Estimado equipo,\n\nTras nuestra fructífera sesión de presentación técnica, adjuntamos la Minuta de Contrato Comercial de Seguros Embebidos para revisión de su equipo jurídico y de cumplimiento.\n\nEste acuerdo legal incluye las regulaciones de la Superintendencia Financiera de Colombia para la comercialización digital, las cláusulas de estricto cumplimiento de nuestro SLA de 3 días y las políticas de protección de datos (Habeas Data) bajo las cuales operará nuestra API.\n\nQuedamos atentos a sus comentarios o ajustes para proceder con la formalización jurídica.\n\nSaludos,\nDirección Comercial B2B.`;
+
+            document.getElementById('mail4-asunto').innerText = `✍️ Solicitud de Firma Electrónica: Alianza Contrato de Seguros ${nombre} & Áncora`;
+            document.getElementById('mail4-cuerpo').innerText = `Estimado equipo de ${nombre},\n\nCon todas las validaciones legales aprobadas por ambas partes, he cargado el contrato final en la plataforma de firma electrónica certificada.\n\nEn los próximos minutos recibirán el enlace de acceso seguro para proceder con la firma digital del representante legal.\n\nUna vez completado el proceso, nuestro equipo de tecnología les liberará las credenciales y llaves de acceso (API Keys) de nuestro entorno Sandbox en un plazo máximo de 24 horas para dar inicio al despliegue técnico.\n\n¡Bienvenidos a la era del seguro sin gravedad!\n\nUn saludo especial,\nDirección Comercial\nÁncora Seguros: La seguridad de estar bien.`;
+
+            // 3. MODIFICAR EL GUIÓN COMERCIAL EN CASCADA
+            let dolorGuion = foco === "Captación" ? "el costo de adquisición de usuarios es alto y necesitan monetizar la base de ahorros con urgencia sin aburrir al cliente" : (foco === "Colocación" ? "la inflación y las tasas de interés presionan la mora de las tarjetas y los créditos de consumo" : "las pequeñas empresas sufren ante robos o daños y terminan quebrando, dejando al banco con deudas incobrables");
+            let pitchFinancieroGuion = foco === "Captación" ? "les generamos un flujo de ingresos por comisiones recurrentes del 100% digital directo al margen neto de la captación" : "blindamos el balance general del banco actuando como beneficiarios onerosos pagando la cartera del deudor afectado en tiempo récord";
+
+            document.getElementById('guion-b1').innerText = `"Hola, qué gusto saludarlos. Sé que en el comité directivo de ${nombre} el gran debate actual es cómo proteger la fidelidad de sus ${clientes} distribuidos en plazas de alta transaccionalidad como ${ciudades}. Saben que los seguros tradicionales en Colombia son lentos; un cliente de su app no quiere esperar 30 días a que le solucionen un siniestro de su línea de ${foco} mientras ${dolorGuion}. En Áncora cambiamos las reglas."`;
+            
+            document.getElementById('guion-b2').innerText = `"A través de nuestro 'Áncora Core' automatizado con IA, resolvemos reclamos en un máximo de 3 días. Si ocurre un evento, el usuario interactúa con nuestro Bot 24/7 en línea, sube sus fotos y si califica para la 'Ruta Green', el dinero se transfiere a su cuenta de ahorros en su banco en menos de 24 horas. Cero papeles, cero demoras burocráticas tradicionales."`;
+            
+            document.getElementById('guion-b3').innerText = `"Para ${nombre} esto no es un gasto, es una palanca financiera directa al P&L. Con el portafolio espejo diseñado especialmente para su volumen de capital, lo que hacemos es que ${pitchFinancieroGuion}. Logramos retención de marca y estabilidad en sus activos al mismo tiempo."`;
+            
+            document.getElementById('guion-b4').innerText = `"Entendemos que su roadmap técnico está saturado. Por eso no les pedimos desarrollos complejos de meses: les entregamos un SDK y documentación API limpia. Hagamos algo de cero riesgo: ¿Qué les parece si este viernes les entregamos las API Keys de nuestro entorno de pruebas Sandbox para que su equipo de ingeniería vea correr los flujos automatizados de Áncora en 10 minutos? ¿Les queda bien que nos reunamos el martes en la mañana para entregarles los accesos?"`;
+        }
+
+        // Ejecución inicial por defecto al cargar el archivo
+        window.onload = function() {
+            procesarCascada();
+        };
+    </script>
+</body>
+</html>
